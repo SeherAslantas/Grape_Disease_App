@@ -18,77 +18,87 @@ st.set_page_config(
 
 # ---------------- CUSTOM CSS ----------------
 
+
 st.markdown("""
 <style>
 
+/* Genel arka plan ve yazılar */
 .stApp {
     background: linear-gradient(135deg, #101d19, #172a22);
-    color: #f1f5f2;
+    color: #ffffff !important;
 }
 
-.block-container {
-    padding-top: 2rem;
-    padding-bottom: 3rem;
+html, body, [class*="css"] {
+    color: #f1f5f2 !important;
 }
 
-h1, h2, h3 {
-    color: #e5f5e9 !important;
+/* Başlıklar */
+h1, h2, h3, h4, p, span, label, li {
+    color: #f1f5f2 !important;
 }
 
-.subtitle {
-    color: #a9c4b2;
-    font-size: 17px;
+/* Normal metinler */
+.stMarkdown, .stMarkdown p, .stMarkdown span {
+    color: #f1f5f2 !important;
 }
 
+/* Sidebar */
 [data-testid="stSidebar"] {
     background-color: #13251e;
 }
 
-div[data-testid="stMetric"] {
+[data-testid="stSidebar"] * {
+    color: #f1f5f2 !important;
+}
+
+/* Input alanları */
+.stSelectbox div,
+.stTextInput input,
+.stFileUploader,
+[data-testid="stFileUploader"] section {
+    color: #ffffff !important;
+}
+
+/* Selectbox */
+[data-baseweb="select"] * {
+    color: #ffffff !important;
+}
+
+/* Metric kartları */
+[data-testid="stMetric"] {
     background-color: #203b2e;
     padding: 20px;
     border-radius: 15px;
     border: 1px solid #345a43;
 }
 
-div.stButton > button {
-    background: linear-gradient(90deg, #3c8c55, #65b978);
-    color: white;
-    border: none;
+[data-testid="stMetric"] label,
+[data-testid="stMetricValue"],
+[data-testid="stMetricDelta"] {
+    color: #ffffff !important;
+}
+
+/* Buton */
+.stButton button {
+    background: #3c8c55;
+    color: white !important;
     border-radius: 10px;
-    height: 48px;
-    font-weight: bold;
-    width: 100%;
+    border: none;
 }
 
-div.stButton > button:hover {
-    background: #70c987;
-    color: white;
+/* Grafik ve tablo */
+[data-testid="stDataFrame"] {
+    color: #ffffff;
 }
 
-[data-testid="stFileUploader"] {
-    background-color: #203b2e;
-    padding: 15px;
-    border-radius: 12px;
-}
-
-.result-card {
-    background: #203b2e;
-    padding: 25px;
-    border-radius: 16px;
-    border: 1px solid #477653;
-    margin-bottom: 15px;
-}
-
-.footer {
-    text-align: center;
-    color: #91a99a;
-    padding: 30px;
-    font-size: 13px;
+/* Bilgilendirme kutuları */
+[data-testid="stAlert"] * {
+    color: inherit;
 }
 
 </style>
 """, unsafe_allow_html=True)
+
 
 
 # ---------------- LABELS ----------------
