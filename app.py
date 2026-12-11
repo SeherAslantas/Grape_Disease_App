@@ -1,6 +1,7 @@
 
 
 
+
 import streamlit as st
 import numpy as np
 import tensorflow as tf
@@ -21,13 +22,10 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-
-/* MAIN BACKGROUND */
 .stApp {
     background: linear-gradient(135deg, #101d19, #172a22);
 }
 
-/* MAIN TEXT */
 .stApp p,
 .stApp label,
 .stApp li,
@@ -39,7 +37,6 @@ h1, h2, h3, h4 {
     color: #e5f5e9 !important;
 }
 
-/* SIDEBAR */
 [data-testid="stSidebar"] {
     background-color: #13251e;
 }
@@ -50,17 +47,14 @@ h1, h2, h3, h4 {
 [data-testid="stSidebar"] h4,
 [data-testid="stSidebar"] p,
 [data-testid="stSidebar"] label,
-[data-testid="stSidebar"] span,
-[data-testid="stSidebar"] .stMarkdown {
+[data-testid="stSidebar"] span {
     color: #f1f5f2 !important;
 }
 
-/* SIDEBAR CAPTIONS */
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
     color: #a9c4b2 !important;
 }
 
-/* SELECTBOX */
 [data-baseweb="select"] > div {
     background-color: #203b2e !important;
     border-color: #52745d !important;
@@ -71,18 +65,13 @@ h1, h2, h3, h4 {
     color: #ffffff !important;
 }
 
-/* DROPDOWN MENU */
 [data-baseweb="popover"],
-[data-baseweb="menu"] {
-    background-color: #203b2e !important;
-}
-
+[data-baseweb="menu"],
 [role="option"] {
     background-color: #203b2e !important;
     color: white !important;
 }
 
-/* METRICS */
 [data-testid="stMetric"] {
     background-color: #203b2e;
     padding: 20px;
@@ -96,23 +85,6 @@ h1, h2, h3, h4 {
     color: #ffffff !important;
 }
 
-/* BUTTON */
-.stButton > button {
-    background: linear-gradient(90deg, #3c8c55, #65b978);
-    color: white !important;
-    border: none;
-    border-radius: 10px;
-    height: 48px;
-    font-weight: bold;
-    width: 100%;
-}
-
-.stButton > button:hover {
-    background: #70c987;
-    color: white !important;
-}
-
-/* UPLOADER */
 [data-testid="stFileUploader"] {
     background-color: #203b2e;
     border-radius: 12px;
@@ -123,12 +95,10 @@ h1, h2, h3, h4 {
     color: #ffffff !important;
 }
 
-/* ALERTS */
 [data-testid="stAlert"] p {
     color: inherit !important;
 }
 
-/* RESULT CARD */
 .result-card {
     background: linear-gradient(135deg, #203b2e, #315b42);
     padding: 25px;
@@ -145,19 +115,26 @@ h1, h2, h3, h4 {
     color: #ffffff !important;
 }
 
-/* DIVIDER */
+.stButton > button {
+    background: linear-gradient(90deg, #3c8c55, #65b978);
+    color: white !important;
+    border: none;
+    border-radius: 10px;
+    height: 48px;
+    font-weight: bold;
+    width: 100%;
+}
+
 hr {
     border-color: #45634e !important;
 }
 
-/* FOOTER */
 .footer {
     text-align: center;
     color: #a9c4b2;
     padding: 30px;
     font-size: 13px;
 }
-
 </style>
 """, unsafe_allow_html=True)
 
@@ -196,7 +173,6 @@ except Exception as e:
 with st.sidebar:
 
     st.markdown("## 🍇 GRAPE AI")
-
     st.caption("Intelligent Plant Disease Detection")
 
     st.divider()
@@ -284,7 +260,7 @@ if uploaded_file is not None:
 
         st.caption("Image ready for AI analysis.")
 
-    # IMAGE PREPROCESSING
+    # ---------------- PREPROCESSING ----------------
 
     img = image.resize((128, 128))
 
@@ -295,43 +271,35 @@ if uploaded_file is not None:
 
     img_array = np.expand_dims(img_array, axis=0)
 
-    st.write("")
+    # ---------------- AUTOMATIC ANALYSIS ----------------
 
-   
-# ---------------- AUTOMATIC ANALYSIS ----------------
+    try:
 
-with st.spinner("AI model is analyzing the image..."):
+        with st.spinner("AI model is analyzing the image..."):
 
-    selected_model = (
-        cnn_model if model_choice == "CNN"
-        else vgg_model
-    )
+            selected_model = (
+                cnn_model if model_choice == "CNN"
+                else vgg_model
+            )
 
-    prediction = selected_model.predict(
-        img_array,
-        verbose=0
-    )[0]
+            prediction = selected_model.predict(
+                img_array,
+                verbose=0
+            )[0]
 
-    predicted_index = np.argmax(prediction)
+            if len(prediction) != len(labels):
+                st.error("Model output does not match the four disease classes.")
+                st.stop()
 
-    predicted_class = labels[predicted_index]
+            predicted_index = int(np.argmax(prediction))
 
-    confidence = float(prediction[predicted_index] * 100)
+            predicted_class = labels[predicted_index]
 
-    st.session_state["prediction"] = prediction
-    st.session_state["predicted_class"] = predicted_class
-    st.session_state["confidence"] = confidence
-    st.session_state["analyzed_model"] = model_choice
+            confidence = float(prediction[predicted_index] * 100)
 
-st.success("Image analysis completed successfully!")
+        st.success("Image analysis completed successfully!")
 
-    # ---------------- RESULTS ----------------
-
-    if "prediction" in st.session_state:
-
-        prediction = st.session_state["prediction"]
-        predicted_class = st.session_state["predicted_class"]
-        confidence = st.session_state["confidence"]
+        # ---------------- RESULTS ----------------
 
         with col2:
 
@@ -356,15 +324,14 @@ st.success("Image analysis completed successfully!")
 
             if predicted_class == "Healthy":
                 st.success("The model classified the leaf as Healthy.")
-
             else:
                 st.warning(
                     f"The model classified the leaf as {predicted_class}."
                 )
 
-        st.divider()
-
         # ---------------- PROBABILITY CHART ----------------
+
+        st.divider()
 
         st.markdown("## 📈 Class Probability Analysis")
 
@@ -429,9 +396,10 @@ st.success("Image analysis completed successfully!")
             "Results should be verified by a plant disease specialist."
         )
 
-        st.caption(
-            f"Model used: {st.session_state['analyzed_model']}"
-        )
+        st.caption(f"Model used: {model_choice}")
+
+    except Exception as e:
+        st.error(f"Image analysis failed: {e}")
 
 else:
 
