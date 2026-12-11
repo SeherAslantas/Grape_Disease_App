@@ -1,5 +1,6 @@
 
 
+
 import streamlit as st
 import numpy as np
 import tensorflow as tf
@@ -18,53 +19,70 @@ st.set_page_config(
 
 # ---------------- CUSTOM CSS ----------------
 
-
 st.markdown("""
 <style>
 
-/* Genel arka plan ve yazılar */
+/* MAIN BACKGROUND */
 .stApp {
     background: linear-gradient(135deg, #101d19, #172a22);
-    color: #ffffff !important;
 }
 
-html, body, [class*="css"] {
-    color: #f1f5f2 !important;
+/* MAIN TEXT */
+.stApp p,
+.stApp label,
+.stApp li,
+.stApp .stMarkdown {
+    color: #edf5ef;
 }
 
-/* Başlıklar */
-h1, h2, h3, h4, p, span, label, li {
-    color: #f1f5f2 !important;
+h1, h2, h3, h4 {
+    color: #e5f5e9 !important;
 }
 
-/* Normal metinler */
-.stMarkdown, .stMarkdown p, .stMarkdown span {
-    color: #f1f5f2 !important;
-}
-
-/* Sidebar */
+/* SIDEBAR */
 [data-testid="stSidebar"] {
     background-color: #13251e;
 }
 
-[data-testid="stSidebar"] * {
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] h4,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] .stMarkdown {
     color: #f1f5f2 !important;
 }
 
-/* Input alanları */
-.stSelectbox div,
-.stTextInput input,
-.stFileUploader,
-[data-testid="stFileUploader"] section {
+/* SIDEBAR CAPTIONS */
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+    color: #a9c4b2 !important;
+}
+
+/* SELECTBOX */
+[data-baseweb="select"] > div {
+    background-color: #203b2e !important;
+    border-color: #52745d !important;
+}
+
+[data-baseweb="select"] div,
+[data-baseweb="select"] span {
     color: #ffffff !important;
 }
 
-/* Selectbox */
-[data-baseweb="select"] * {
-    color: #ffffff !important;
+/* DROPDOWN MENU */
+[data-baseweb="popover"],
+[data-baseweb="menu"] {
+    background-color: #203b2e !important;
 }
 
-/* Metric kartları */
+[role="option"] {
+    background-color: #203b2e !important;
+    color: white !important;
+}
+
+/* METRICS */
 [data-testid="stMetric"] {
     background-color: #203b2e;
     padding: 20px;
@@ -72,43 +90,87 @@ h1, h2, h3, h4, p, span, label, li {
     border: 1px solid #345a43;
 }
 
-[data-testid="stMetric"] label,
+[data-testid="stMetricLabel"],
 [data-testid="stMetricValue"],
 [data-testid="stMetricDelta"] {
     color: #ffffff !important;
 }
 
-/* Buton */
-.stButton button {
-    background: #3c8c55;
+/* BUTTON */
+.stButton > button {
+    background: linear-gradient(90deg, #3c8c55, #65b978);
     color: white !important;
-    border-radius: 10px;
     border: none;
+    border-radius: 10px;
+    height: 48px;
+    font-weight: bold;
+    width: 100%;
 }
 
-/* Grafik ve tablo */
-[data-testid="stDataFrame"] {
-    color: #ffffff;
+.stButton > button:hover {
+    background: #70c987;
+    color: white !important;
 }
 
-/* Bilgilendirme kutuları */
-[data-testid="stAlert"] * {
-    color: inherit;
+/* UPLOADER */
+[data-testid="stFileUploader"] {
+    background-color: #203b2e;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+[data-testid="stFileUploader"] * {
+    color: #ffffff !important;
+}
+
+/* ALERTS */
+[data-testid="stAlert"] p {
+    color: inherit !important;
+}
+
+/* RESULT CARD */
+.result-card {
+    background: linear-gradient(135deg, #203b2e, #315b42);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #65a978;
+    margin-bottom: 15px;
+}
+
+.result-card h2 {
+    color: #b8efc4 !important;
+}
+
+.result-card p {
+    color: #ffffff !important;
+}
+
+/* DIVIDER */
+hr {
+    border-color: #45634e !important;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    color: #a9c4b2;
+    padding: 30px;
+    font-size: 13px;
 }
 
 </style>
 """, unsafe_allow_html=True)
 
 
-
 # ---------------- LABELS ----------------
 
 labels = [
-    'Black Rot',
-    'ESCA',
-    'Healthy',
-    'Leaf Blight'
+    "Black Rot",
+    "ESCA",
+    "Healthy",
+    "Leaf Blight"
 ]
+
 
 # ---------------- MODEL LOADING ----------------
 
@@ -158,7 +220,7 @@ with st.sidebar:
     st.markdown("### 📋 Disease Classes")
 
     for label in labels:
-        st.write(f"• {label}")
+        st.write(f"🍃 {label}")
 
     st.divider()
 
@@ -170,11 +232,14 @@ with st.sidebar:
 st.markdown("# 🍇 Grape Disease Detection AI")
 
 st.markdown(
-    '<p class="subtitle">Advanced Deep Learning System for Grape Leaf Disease Classification</p>',
+    '<p style="color:#a9c4b2; font-size:17px;">'
+    'Advanced Deep Learning System for Grape Leaf Disease Classification'
+    '</p>',
     unsafe_allow_html=True
 )
 
 st.divider()
+
 
 # ---------------- INTRO METRICS ----------------
 
@@ -189,8 +254,8 @@ with col2:
 with col3:
     st.metric("Image Analysis", "Real-Time")
 
-
 st.write("")
+
 
 # ---------------- IMAGE UPLOAD ----------------
 
@@ -200,6 +265,7 @@ uploaded_file = st.file_uploader(
     "Upload a grape leaf image for analysis",
     type=["jpg", "jpeg", "png"]
 )
+
 
 if uploaded_file is not None:
 
@@ -218,7 +284,7 @@ if uploaded_file is not None:
 
         st.caption("Image ready for AI analysis.")
 
-    # ---------------- PREPROCESSING ----------------
+    # IMAGE PREPROCESSING
 
     img = image.resize((128, 128))
 
@@ -251,6 +317,19 @@ if uploaded_file is not None:
 
             confidence = float(prediction[predicted_index] * 100)
 
+            st.session_state["prediction"] = prediction
+            st.session_state["predicted_class"] = predicted_class
+            st.session_state["confidence"] = confidence
+            st.session_state["analyzed_model"] = model_choice
+
+    # ---------------- RESULTS ----------------
+
+    if "prediction" in st.session_state:
+
+        prediction = st.session_state["prediction"]
+        predicted_class = st.session_state["predicted_class"]
+        confidence = st.session_state["confidence"]
+
         with col2:
 
             st.markdown("### 📊 Analysis Results")
@@ -280,9 +359,9 @@ if uploaded_file is not None:
                     f"The model classified the leaf as {predicted_class}."
                 )
 
-        # ---------------- PROBABILITY CHART ----------------
-
         st.divider()
+
+        # ---------------- PROBABILITY CHART ----------------
 
         st.markdown("## 📈 Class Probability Analysis")
 
@@ -314,10 +393,12 @@ if uploaded_file is not None:
         fig.update_layout(
             paper_bgcolor="#172a22",
             plot_bgcolor="#172a22",
+            font_color="#ffffff",
             xaxis_title="Probability (%)",
             yaxis_title="",
             coloraxis_showscale=False,
-            height=350
+            height=350,
+            margin=dict(l=20, r=20, t=30, b=30)
         )
 
         st.plotly_chart(
@@ -341,8 +422,12 @@ if uploaded_file is not None:
         )
 
         st.info(
-            "Note: Predictions are based on the selected deep learning model. "
+            "Predictions are generated by the selected deep learning model. "
             "Results should be verified by a plant disease specialist."
+        )
+
+        st.caption(
+            f"Model used: {st.session_state['analyzed_model']}"
         )
 
 else:
@@ -350,6 +435,7 @@ else:
     st.info(
         "Please upload a grape leaf image to start the AI analysis."
     )
+
 
 # ---------------- FOOTER ----------------
 
