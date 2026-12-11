@@ -297,30 +297,33 @@ if uploaded_file is not None:
 
     st.write("")
 
-    if st.button("🔍 Analyze Leaf Image"):
+   
+# ---------------- AUTOMATIC ANALYSIS ----------------
 
-        with st.spinner("AI model is analyzing the image..."):
+with st.spinner("AI model is analyzing the image..."):
 
-            selected_model = (
-                cnn_model if model_choice == "CNN"
-                else vgg_model
-            )
+    selected_model = (
+        cnn_model if model_choice == "CNN"
+        else vgg_model
+    )
 
-            prediction = selected_model.predict(
-                img_array,
-                verbose=0
-            )[0]
+    prediction = selected_model.predict(
+        img_array,
+        verbose=0
+    )[0]
 
-            predicted_index = np.argmax(prediction)
+    predicted_index = np.argmax(prediction)
 
-            predicted_class = labels[predicted_index]
+    predicted_class = labels[predicted_index]
 
-            confidence = float(prediction[predicted_index] * 100)
+    confidence = float(prediction[predicted_index] * 100)
 
-            st.session_state["prediction"] = prediction
-            st.session_state["predicted_class"] = predicted_class
-            st.session_state["confidence"] = confidence
-            st.session_state["analyzed_model"] = model_choice
+    st.session_state["prediction"] = prediction
+    st.session_state["predicted_class"] = predicted_class
+    st.session_state["confidence"] = confidence
+    st.session_state["analyzed_model"] = model_choice
+
+st.success("Image analysis completed successfully!")
 
     # ---------------- RESULTS ----------------
 
